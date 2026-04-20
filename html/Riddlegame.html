@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sports Riddle Game</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: #111827;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        color: #38bdf8;
+    }
+
+    .riddle {
+        font-size: 20px;
+        margin: 20px 0;
+        min-height: 60px;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #38bdf8;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0ea5e9;
+    }
+
+    .score {
+        margin-top: 15px;
+        font-size: 18px;
+        color: #a7f3d0;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 18px;
+        min-height: 25px;
+    }
+
+    .win {
+        color: #4ade80;
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🏆 Sports Riddle Game</h1>
+
+    <div class="score">Score: <span id="score">0</span> / 5</div>
+
+    <div class="riddle" id="riddle">Loading...</div>
+
+    <input type="text" id="answer" placeholder="Type your answer here..." />
+
+    <br/>
+    <button onclick="checkAnswer()">Submit Answer</button>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+const riddles = [
+    { q: "I bounce but I'm not a ball in your hand, I’m used in a court across the land. What sport am I?", a: "basketball" },
+    { q: "I’m played on ice, I glide so fast, I use a stick and skate past. What sport am I?", a: "hockey" },
+    { q: "I use a bat but I’m not an animal, I hit a ball in a field so grand and national. What sport am I?", a: "baseball" },
+    { q: "I have rings but I’m not jewelry, I jump and tumble gracefully. What sport am I?", a: "gymnastics" },
+    { q: "I use a net and a court so small, I volley back and forth a ball. What sport am I?", a: "tennis" },
+    { q: "I kick a ball, I’m loved worldwide, with goals and teams side by side. What sport am I?", a: "soccer" },
+    { q: "I run 100 meters in a flash, racing others in a dash. What sport am I?", a: "track" }
+];
+
+let score = 0;
+let currentRiddle = {};
+
+function newRiddle() {
+    currentRiddle = riddles[Math.floor(Math.random() * riddles.length)];
+    document.getElementById("riddle").textContent = currentRiddle.q;
+    document.getElementById("answer").value = "";
+    document.getElementById("message").textContent = "";
+}
+
+function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value.toLowerCase().trim();
+
+    if (!userAnswer) return;
+
+    if (userAnswer === currentRiddle.a) {
+        score++;
+        document.getElementById("score").textContent = score;
+        document.getElementById("message").textContent = "✅ Correct!";
+        document.getElementById("message").style.color = "#4ade80";
+
+        if (score >= 5) {
+            document.getElementById("riddle").innerHTML = "🏆 YOU WIN! 🏆";
+            document.getElementById("message").innerHTML = "<span class='win'>Amazing job champion!</span>";
+            return;
+        }
+
+        setTimeout(newRiddle, 1000);
+    } else {
+        document.getElementById("message").textContent = "❌ Try again!";
+        document.getElementById("message").style.color = "#f87171";
+    }
+}
+
+// allow Enter key
+document.getElementById("answer").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        checkAnswer();
+    }
+});
+
+// start game
+newRiddle();
+</script>
+
+</body>
+</html>
